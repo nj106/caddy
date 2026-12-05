@@ -107,3 +107,15 @@ electronics.njcq.dpdns.org {
 	}
 }
 
+
+# flaresolverr (OCI stack 212): secret-path gate, token from stack env
+flare.njcq.dpdns.org {
+	@flare path /{$FLARE_SECRET}/*
+	handle @flare {
+		uri strip_prefix /{$FLARE_SECRET}
+		reverse_proxy 127.0.0.1:8191
+	}
+	handle {
+		respond 404
+	}
+}
