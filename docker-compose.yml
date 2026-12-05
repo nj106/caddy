@@ -6,6 +6,8 @@ services:
     image: ghcr.io/nj106/caddy:latest
     container_name: caddy
     network_mode: host
+    environment:
+      - FLARE_SECRET=${FLARE_SECRET}
     labels:
       - com.centurylinklabs.watchtower.enable=true
     restart: unless-stopped
