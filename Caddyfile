@@ -124,3 +124,15 @@ flare.njcq.dpdns.org {
 		respond 404
 	}
 }
+
+# turnstile-solver (OCI): secret-path gate, token from stack env
+solver.njcq.dpdns.org {
+	@solver path /{$SOLVER_SECRET}/*
+	handle @solver {
+		uri strip_prefix /{$SOLVER_SECRET}
+		reverse_proxy 127.0.0.1:5077
+	}
+	handle {
+		respond 404
+	}
+}
