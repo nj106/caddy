@@ -9,6 +9,7 @@ services:
     environment:
       - FLARE_SECRET=${FLARE_SECRET}
       - SOLVER_SECRET=${SOLVER_SECRET}
+      - SUB_SECRET=${SUB_SECRET}
     labels:
       - com.centurylinklabs.watchtower.enable=true
     restart: unless-stopped

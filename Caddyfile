@@ -136,3 +136,15 @@ solver.njcq.dpdns.org {
 		respond 404
 	}
 }
+
+# subconverter-extended (OCI): secret-path gate, token from stack env
+sub.njcq.dpdns.org {
+	@sub path /{$SUB_SECRET}/*
+	handle @sub {
+		uri strip_prefix /{$SUB_SECRET}
+		reverse_proxy 127.0.0.1:25500
+	}
+	handle {
+		respond 404
+	}
+}
