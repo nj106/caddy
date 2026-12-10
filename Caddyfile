@@ -148,3 +148,16 @@ sub.njcq.dpdns.org {
 		respond 404
 	}
 }
+
+# urnetwork US residential subscription (Vultr draw): secret-path gate, token from stack env
+ur.njcq.dpdns.org {
+	@ur path /{$UR_SECRET}/*
+	handle @ur {
+		uri strip_prefix /{$UR_SECRET}
+		root * /data/ur-us
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}
