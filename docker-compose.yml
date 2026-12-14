@@ -3,7 +3,7 @@
 # are the services' published host ports (no Docker DNS needed).
 services:
   caddy:
-    image: ghcr.io/nj106/caddy:latest
+    image: caddy:2
     container_name: caddy
     network_mode: host
     environment:
@@ -27,7 +27,10 @@ services:
       start_period: 60s
     volumes:
       - caddy_data:/data
+      - caddy_config:/etc/caddy
 
 volumes:
   caddy_data:
     name: caddy_data
+  caddy_config:
+    name: caddy_config
