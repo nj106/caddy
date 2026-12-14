@@ -3,7 +3,7 @@
 # are the services' published host ports (no Docker DNS needed).
 services:
   caddy:
-    image: caddy:2
+    image: caddy:latest
     container_name: caddy
     network_mode: host
     environment:
